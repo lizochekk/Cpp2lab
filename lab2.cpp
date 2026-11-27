@@ -19,8 +19,12 @@ vector<int> sortedArr;
 
 void initLocale() {
 #ifdef _WIN32
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
+    //  онсоль должна использовать ту же кодировку, в которой сохранЄн файл (Windows-1251).
+    // GetACP() возвращает системную кодировку Windows, поэтому меню будет читаемым
+    // и при обычном запуске, и при отладке.
+    UINT cp = GetACP();
+    SetConsoleOutputCP(cp);
+    SetConsoleCP(cp);
 #endif
     setlocale(LC_CTYPE, "");
 }
