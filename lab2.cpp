@@ -1,4 +1,4 @@
-// lab2.cpp
+п»ї// lab2.cpp
 // g++ -std=c++17 -O2 lab2.cpp -o lab2
 
 #include <iostream>
@@ -19,9 +19,9 @@ vector<int> sortedArr;
 
 void initLocale() {
 #ifdef _WIN32
-    // Консоль должна использовать ту же кодировку, в которой сохранён файл (Windows-1251).
-    // GetACP() возвращает системную кодировку Windows, поэтому меню будет читаемым
-    // и при обычном запуске, и при отладке.
+    // РљРѕРЅСЃРѕР»СЊ РґРѕР»Р¶РЅР° РёСЃРїРѕР»СЊР·РѕРІР°С‚СЊ С‚Сѓ Р¶Рµ РєРѕРґРёСЂРѕРІРєСѓ, РІ РєРѕС‚РѕСЂРѕР№ СЃРѕС…СЂР°РЅС‘РЅ С„Р°Р№Р» (Windows-1251).
+    // GetACP() РІРѕР·РІСЂР°С‰Р°РµС‚ СЃРёСЃС‚РµРјРЅСѓСЋ РєРѕРґРёСЂРѕРІРєСѓ Windows, РїРѕСЌС‚РѕРјСѓ РјРµРЅСЋ Р±СѓРґРµС‚ С‡РёС‚Р°РµРјС‹Рј
+    // Рё РїСЂРё РѕР±С‹С‡РЅРѕРј Р·Р°РїСѓСЃРєРµ, Рё РїСЂРё РѕС‚Р»Р°РґРєРµ.
     UINT cp = GetACP();
     SetConsoleOutputCP(cp);
     SetConsoleCP(cp);
@@ -57,7 +57,7 @@ void shakerSort(vector<int>& a) {
     }
 }
 
-// вставки
+// РІСЃС‚Р°РІРєРё
 void insertionSort(vector<int>& a) {
     for (int i = 1; i < (int)a.size(); ++i) {
         int key = a[i], j = i - 1;
@@ -66,7 +66,7 @@ void insertionSort(vector<int>& a) {
     }
 }
 
-// выборная
+// РІС‹Р±РѕСЂРЅР°СЏ
 void selectionSort(vector<int>& a) {
     int n = a.size();
     for (int i = 0; i < n - 1; ++i) {
@@ -100,7 +100,7 @@ void findMinMaxLinear(const vector<int>& a, int& mn, int& mx, int& iMn, int& iMx
     }
 }
 
-// бинарный поиск
+// Р±РёРЅР°СЂРЅС‹Р№ РїРѕРёСЃРє
 int binarySearch(const vector<int>& a, int x) {
     int lo = 0, hi = (int)a.size() - 1;
     while (lo <= hi) {
@@ -112,7 +112,7 @@ int binarySearch(const vector<int>& a, int x) {
     return -1;
 }
 
-//линейный поиск
+//Р»РёРЅРµР№РЅС‹Р№ РїРѕРёСЃРє
 int linearSearch(const vector<int>& a, int x) {
     for (int i = 0; i < (int)a.size(); ++i)
         if (a[i] == x) return i;
@@ -120,25 +120,25 @@ int linearSearch(const vector<int>& a, int x) {
 }
 
 void menuCreate() {
-    cout << "\n21 Создание массива\n";
-    cout << "  1 - случайный массив\n";
-    cout << "  2 - ввести массив вручную\n";
-    cout << "  0 - отмена\n";
+    cout << "\n21 РЎРѕР·РґР°РЅРёРµ РјР°СЃСЃРёРІР°\n";
+    cout << "  1 - СЃР»СѓС‡Р°Р№РЅС‹Р№ РјР°СЃСЃРёРІ\n";
+    cout << "  2 - РІРІРµСЃС‚Рё РјР°СЃСЃРёРІ РІСЂСѓС‡РЅСѓСЋ\n";
+    cout << "  0 - РѕС‚РјРµРЅР°\n";
     int c;
     cin >> c;
 
     if (c == 1) {
         int n, lo, hi;
-        cout << "Размер массива N: ";     cin >> n;
-        cout << "Нижняя граница: ";       cin >> lo;
-        cout << "Верхняя граница: ";      cin >> hi;
+        cout << "Р Р°Р·РјРµСЂ РјР°СЃСЃРёРІР° N: ";     cin >> n;
+        cout << "РќРёР¶РЅСЏСЏ РіСЂР°РЅРёС†Р°: ";       cin >> lo;
+        cout << "Р’РµСЂС…РЅСЏСЏ РіСЂР°РЅРёС†Р°: ";      cin >> hi;
 
         mt19937 gen(random_device{}());
         uniform_int_distribution<> d(lo, hi);
         originalArr.resize(n);
         for (int i = 0; i < n; ++i) originalArr[i] = d(gen);
 
-        cout << "Массив сгенерирован:\n";
+        cout << "РњР°СЃСЃРёРІ СЃРіРµРЅРµСЂРёСЂРѕРІР°РЅ:\n";
         for (int i = 0; i < n; ++i) {
             cout << setw(4) << originalArr[i];
             if ((i + 1) % 20 == 0) cout << '\n';
@@ -146,9 +146,9 @@ void menuCreate() {
         cout << '\n';
     } else if (c == 2) {
         int n;
-        cout << "Размер массива N: ";     cin >> n;
+        cout << "Р Р°Р·РјРµСЂ РјР°СЃСЃРёРІР° N: ";     cin >> n;
         originalArr.resize(n);
-        cout << "Введите " << n << " целых чисел:\n";
+        cout << "Р’РІРµРґРёС‚Рµ " << n << " С†РµР»С‹С… С‡РёСЃРµР»:\n";
         for (int i = 0; i < n; ++i) {
             cout << "  a[" << i << "] = ";
             cin >> originalArr[i];
@@ -162,11 +162,11 @@ void menuCreate() {
 }
 
 void menuSorts() {
-    if (originalArr.empty()) { cout << "Сначала создайте массив\n"; return; }
-    cout << "\n 2 Сравнение сортировок\n";
+    if (originalArr.empty()) { cout << "РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ РјР°СЃСЃРёРІ\n"; return; }
+    cout << "\n 2 РЎСЂР°РІРЅРµРЅРёРµ СЃРѕСЂС‚РёСЂРѕРІРѕРє\n";
 
     int reps;
-    cout << "Сколько раз повторить каждый замер: "; cin >> reps;
+    cout << "РЎРєРѕР»СЊРєРѕ СЂР°Р· РїРѕРІС‚РѕСЂРёС‚СЊ РєР°Р¶РґС‹Р№ Р·Р°РјРµСЂ: "; cin >> reps;
 
     {
         long long total = 0;
@@ -226,8 +226,8 @@ void menuSorts() {
 }
 
 void menuMinMax() {
-    if (originalArr.empty()) { cout << "Сначала создайте массив\n"; return; }
-    cout << "\n3 Поиск min/max \n";
+    if (originalArr.empty()) { cout << "РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ РјР°СЃСЃРёРІ\n"; return; }
+    cout << "\n3 РџРѕРёСЃРє min/max \n";
 
     int mn, mx, iMn, iMx;
 
@@ -236,30 +236,30 @@ void menuMinMax() {
     auto t2 = chrono::steady_clock::now();
     auto us1 = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
 
-    cout << "Неотсортированный: min=" << mn << " (idx=" << iMn
+    cout << "РќРµРѕС‚СЃРѕСЂС‚РёСЂРѕРІР°РЅРЅС‹Р№: min=" << mn << " (idx=" << iMn
          << "), max=" << mx << " (idx=" << iMx << ")\n";
-    cout << "  время: " << us1 << " us\n";
+    cout << "  РІСЂРµРјСЏ: " << us1 << " us\n";
 
     t1 = chrono::steady_clock::now();
     int mnS = sortedArr.front(), mxS = sortedArr.back();
     t2 = chrono::steady_clock::now();
     auto us2 = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
 
-    cout << "Отсортированный:   min=" << mnS << " (idx=0), max=" << mxS
+    cout << "РћС‚СЃРѕСЂС‚РёСЂРѕРІР°РЅРЅС‹Р№:   min=" << mnS << " (idx=0), max=" << mxS
          << " (idx=" << sortedArr.size() - 1 << ")\n";
-    cout << "  время: " << us2 << " us\n";
+    cout << "  РІСЂРµРјСЏ: " << us2 << " us\n";
 }
 
 void menuAverage() {
-    if (originalArr.empty()) { cout << "Сначала создайте массив \n"; return; }
-    cout << "\n4 Среднее min/max, индексы совпадений \n";
+    if (originalArr.empty()) { cout << "РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ РјР°СЃСЃРёРІ \n"; return; }
+    cout << "\n4 РЎСЂРµРґРЅРµРµ min/max, РёРЅРґРµРєСЃС‹ СЃРѕРІРїР°РґРµРЅРёР№ \n";
 
     int mn, mx, iMn, iMx;
     findMinMaxLinear(originalArr, mn, mx, iMn, iMx);
     int avg = (int)((mn + mx) / 2.0 + 0.5);
 
     cout << "min=" << mn << ", max=" << mx
-         << ", среднее = " << avg << '\n';
+         << ", СЃСЂРµРґРЅРµРµ = " << avg << '\n';
 
     auto t1 = chrono::steady_clock::now();
     vector<int> idx;
@@ -268,18 +268,18 @@ void menuAverage() {
     auto t2 = chrono::steady_clock::now();
     auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
 
-    cout << "Индексы элементов, равных " << avg << ": ";
-    if (idx.empty()) cout << "нет\n";
+    cout << "РРЅРґРµРєСЃС‹ СЌР»РµРјРµРЅС‚РѕРІ, СЂР°РІРЅС‹С… " << avg << ": ";
+    if (idx.empty()) cout << "РЅРµС‚\n";
     else {
         for (int i = 0; i < (int)idx.size(); ++i) cout << idx[i] << ' ';
-        cout << "\nКоличество: " << idx.size() << '\n';
+        cout << "\nРљРѕР»РёС‡РµСЃС‚РІРѕ: " << idx.size() << '\n';
     }
-    cout << "Время поиска: " << us << " us\n";
+    cout << "Р’СЂРµРјСЏ РїРѕРёСЃРєР°: " << us << " us\n";
 }
 
 void menuCountLess() {
-    if (sortedArr.empty()) { cout << "Сначала создайте массив \n"; return; }
-    cout << "\n5 Количество элементов < a \n";
+    if (sortedArr.empty()) { cout << "РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ РјР°СЃСЃРёРІ \n"; return; }
+    cout << "\n5 РљРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРЅС‚РѕРІ < a \n";
     int a;
     cout << "a = "; cin >> a;
 
@@ -290,13 +290,13 @@ void menuCountLess() {
     auto t2 = chrono::steady_clock::now();
     auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
 
-    cout << "Элементов < " << a << ": " << lessA
-         << "  (время " << us << " us)\n";
+    cout << "Р­Р»РµРјРµРЅС‚РѕРІ < " << a << ": " << lessA
+         << "  (РІСЂРµРјСЏ " << us << " us)\n";
 }
 
 void menuCountMore() {
-    if (sortedArr.empty()) { cout << "Сначала создайте массив \n"; return; }
-    cout << "\n6 Количество элементов > b \n";
+    if (sortedArr.empty()) { cout << "РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ РјР°СЃСЃРёРІ \n"; return; }
+    cout << "\n6 РљРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРЅС‚РѕРІ > b \n";
     int b;
     cout << "b = "; cin >> b;
 
@@ -307,11 +307,11 @@ void menuCountMore() {
     auto t2 = chrono::steady_clock::now();
     auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
 
-    cout << "Элементов > " << b << ": " << greaterB
-         << "  (время " << us << " us)\n";
+    cout << "Р­Р»РµРјРµРЅС‚РѕРІ > " << b << ": " << greaterB
+         << "  (РІСЂРµРјСЏ " << us << " us)\n";
 }
 
-// Бинарный поиск со счётчиком сравнений
+// Р‘РёРЅР°СЂРЅС‹Р№ РїРѕРёСЃРє СЃРѕ СЃС‡С‘С‚С‡РёРєРѕРј СЃСЂР°РІРЅРµРЅРёР№
 int binarySearchCount(const vector<int>& a, int x, long long& steps) {
     steps = 0;
     int lo = 0, hi = (int)a.size() - 1;
@@ -325,7 +325,7 @@ int binarySearchCount(const vector<int>& a, int x, long long& steps) {
     return -1;
 }
 
-// Линейный поиск со счётчиком сравнений
+// Р›РёРЅРµР№РЅС‹Р№ РїРѕРёСЃРє СЃРѕ СЃС‡С‘С‚С‡РёРєРѕРј СЃСЂР°РІРЅРµРЅРёР№
 int linearSearchCount(const vector<int>& a, int x, long long& steps) {
     steps = 0;
     for (int i = 0; i < (int)a.size(); ++i) {
@@ -336,14 +336,14 @@ int linearSearchCount(const vector<int>& a, int x, long long& steps) {
 }
 
 void menuSearch() {
-    if (sortedArr.empty()) { cout << "Сначала создайте массив \n"; return; }
-    cout << "\n7 Бинарный поиск vs линейный \n";
+    if (sortedArr.empty()) { cout << "РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ РјР°СЃСЃРёРІ \n"; return; }
+    cout << "\n7 Р‘РёРЅР°СЂРЅС‹Р№ РїРѕРёСЃРє vs Р»РёРЅРµР№РЅС‹Р№ \n";
     int x;
-    cout << "Задайте искомое число X: "; cin >> x;
+    cout << "Р—Р°РґР°Р№С‚Рµ РёСЃРєРѕРјРѕРµ С‡РёСЃР»Рѕ X: "; cin >> x;
 
     int reps;
-    cout << "Сколько раз повторить поиск: "; cin >> reps;
-    if (reps <= 0) { cout << "Число повторов должно быть больше нуля.\n"; return; }
+    cout << "РЎРєРѕР»СЊРєРѕ СЂР°Р· РїРѕРІС‚РѕСЂРёС‚СЊ РїРѕРёСЃРє: "; cin >> reps;
+    if (reps <= 0) { cout << "Р§РёСЃР»Рѕ РїРѕРІС‚РѕСЂРѕРІ РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ Р±РѕР»СЊС€Рµ РЅСѓР»СЏ.\n"; return; }
 
     long long totalBinNs = 0, binSteps = 0;
     int binIdx = -1;
@@ -367,29 +367,29 @@ void menuSearch() {
         linSteps += steps;
     }
 
-    cout << "Бинарный поиск: индекс = " << binIdx
-         << ", сравнений = " << binSteps / reps
-         << ", среднее время = " << totalBinNs / reps << " ns\n";
-    cout << "Линейный поиск: индекс (в исходном) = " << linIdx
-         << ", сравнений = " << linSteps / reps
-         << ", среднее время = " << totalLinNs / reps << " ns\n";
+    cout << "Р‘РёРЅР°СЂРЅС‹Р№ РїРѕРёСЃРє: РёРЅРґРµРєСЃ = " << binIdx
+         << ", СЃСЂР°РІРЅРµРЅРёР№ = " << binSteps / reps
+         << ", СЃСЂРµРґРЅРµРµ РІСЂРµРјСЏ = " << totalBinNs / reps << " ns\n";
+    cout << "Р›РёРЅРµР№РЅС‹Р№ РїРѕРёСЃРє: РёРЅРґРµРєСЃ (РІ РёСЃС…РѕРґРЅРѕРј) = " << linIdx
+         << ", СЃСЂР°РІРЅРµРЅРёР№ = " << linSteps / reps
+         << ", СЃСЂРµРґРЅРµРµ РІСЂРµРјСЏ = " << totalLinNs / reps << " ns\n";
 }
 
 void menuSwap() {
-    if (originalArr.empty()) { cout << "Сначала создайте массив \n"; return; }
-    cout << "\n8 Обмен двух элементов\n";
+    if (originalArr.empty()) { cout << "РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ РјР°СЃСЃРёРІ \n"; return; }
+    cout << "\n8 РћР±РјРµРЅ РґРІСѓС… СЌР»РµРјРµРЅС‚РѕРІ\n";
     int i, j;
-    cout << "Индекс i: "; cin >> i;
-    cout << "Индекс j: "; cin >> j;
+    cout << "РРЅРґРµРєСЃ i: "; cin >> i;
+    cout << "РРЅРґРµРєСЃ j: "; cin >> j;
     if (i < 0 || j < 0 || i >= (int)originalArr.size() || j >= (int)originalArr.size()) {
-        cout << "Некорректные индексы.\n"; return;
+        cout << "РќРµРєРѕСЂСЂРµРєС‚РЅС‹Рµ РёРЅРґРµРєСЃС‹.\n"; return;
     }
 
-    cout << "До обмена: a[" << i << "]=" << originalArr[i]
+    cout << "Р”Рѕ РѕР±РјРµРЅР°: a[" << i << "]=" << originalArr[i]
          << ", a[" << j << "]=" << originalArr[j] << '\n';
 
     int reps;
-    cout << "Сколько раз повторить обмен: "; cin >> reps;
+    cout << "РЎРєРѕР»СЊРєРѕ СЂР°Р· РїРѕРІС‚РѕСЂРёС‚СЊ РѕР±РјРµРЅ: "; cin >> reps;
 
     long long total = 0;
     for (int r = 0; r < reps; ++r) {
@@ -399,17 +399,17 @@ void menuSwap() {
         total += chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
     }
 
-    cout << "После обмена: a[" << i << "]=" << originalArr[i]
+    cout << "РџРѕСЃР»Рµ РѕР±РјРµРЅР°: a[" << i << "]=" << originalArr[i]
          << ", a[" << j << "]=" << originalArr[j] << '\n';
-    cout << "Среднее время обмена: " << total / reps << " us\n";
+    cout << "РЎСЂРµРґРЅРµРµ РІСЂРµРјСЏ РѕР±РјРµРЅР°: " << total / reps << " us\n";
 
     sortedArr = originalArr;
     sort(sortedArr.begin(), sortedArr.end());
 }
 
 void menuIndividual() {
-    if (originalArr.empty()) { cout << "Сначала создайте массив (п.1).\n"; return; }
-    cout << "\n=== [9] Индивидуальное: удаление элементов, кратных 3 ===\n";
+    if (originalArr.empty()) { cout << "РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ РјР°СЃСЃРёРІ (Рї.1).\n"; return; }
+    cout << "\n=== [9] РРЅРґРёРІРёРґСѓР°Р»СЊРЅРѕРµ: СѓРґР°Р»РµРЅРёРµ СЌР»РµРјРµРЅС‚РѕРІ, РєСЂР°С‚РЅС‹С… 3 ===\n";
 
     vector<int> a = originalArr;
     int replacements = 0;
@@ -424,42 +424,42 @@ void menuIndividual() {
     auto t2 = chrono::steady_clock::now();
     auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
 
-    cout << "Исходный массив:\n";
+    cout << "РСЃС…РѕРґРЅС‹Р№ РјР°СЃСЃРёРІ:\n";
     for (int i = 0; i < (int)originalArr.size(); ++i) {
         cout << setw(4) << originalArr[i];
         if ((i + 1) % 20 == 0) cout << '\n';
     }
     cout << '\n';
 
-    cout << "Новый массив (кратные 3 заменены нулями):\n";
+    cout << "РќРѕРІС‹Р№ РјР°СЃСЃРёРІ (РєСЂР°С‚РЅС‹Рµ 3 Р·Р°РјРµРЅРµРЅС‹ РЅСѓР»СЏРјРё):\n";
     for (int i = 0; i < (int)a.size(); ++i) {
         cout << setw(4) << a[i];
         if ((i + 1) % 20 == 0) cout << '\n';
     }
     cout << '\n';
 
-    cout << "Количество произведённых замен: " << replacements << '\n';
-    cout << "Время обработки: " << us << " us\n";
+    cout << "РљРѕР»РёС‡РµСЃС‚РІРѕ РїСЂРѕРёР·РІРµРґС‘РЅРЅС‹С… Р·Р°РјРµРЅ: " << replacements << '\n';
+    cout << "Р’СЂРµРјСЏ РѕР±СЂР°Р±РѕС‚РєРё: " << us << " us\n";
 }
 
 void printMenu() {
-    cout << " 1 - Создать массив\n";
+    cout << " 1 - РЎРѕР·РґР°С‚СЊ РјР°СЃСЃРёРІ\n";
     cout << " 2 - Bubble / Shaker / Insertion / Selection + Quick\n";
-    cout << " 3 - Поиск min/max (отсорт. и неотсорт.)\n";
-    cout << " 4 - Среднее min/max, индексы и количество\n";
-    cout << " 5 - Количество элементов < a (в отсорт.)\n";
-    cout << " 6 - Количество элементов > b (в отсорт.)\n";
-    cout << " 7 - Бинарный поиск vs линейный\n";
-    cout << " 8 - Обмен двух элементов по индексам\n";
-    cout << " 9 - Индивидуальное: удаление элементов, кратных 3\n";
-    cout << " 0 - Выход\n";
+    cout << " 3 - РџРѕРёСЃРє min/max (РѕС‚СЃРѕСЂС‚. Рё РЅРµРѕС‚СЃРѕСЂС‚.)\n";
+    cout << " 4 - РЎСЂРµРґРЅРµРµ min/max, РёРЅРґРµРєСЃС‹ Рё РєРѕР»РёС‡РµСЃС‚РІРѕ\n";
+    cout << " 5 - РљРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРЅС‚РѕРІ < a (РІ РѕС‚СЃРѕСЂС‚.)\n";
+    cout << " 6 - РљРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРЅС‚РѕРІ > b (РІ РѕС‚СЃРѕСЂС‚.)\n";
+    cout << " 7 - Р‘РёРЅР°СЂРЅС‹Р№ РїРѕРёСЃРє vs Р»РёРЅРµР№РЅС‹Р№\n";
+    cout << " 8 - РћР±РјРµРЅ РґРІСѓС… СЌР»РµРјРµРЅС‚РѕРІ РїРѕ РёРЅРґРµРєСЃР°Рј\n";
+    cout << " 9 - РРЅРґРёРІРёРґСѓР°Р»СЊРЅРѕРµ: СѓРґР°Р»РµРЅРёРµ СЌР»РµРјРµРЅС‚РѕРІ, РєСЂР°С‚РЅС‹С… 3\n";
+    cout << " 0 - Р’С‹С…РѕРґ\n";
 }
 
 int main() {
     initLocale(); 
     while (true) {
         printMenu();
-        cout << "Выбор: ";
+        cout << "Р’С‹Р±РѕСЂ: ";
         int c;
         cin >> c;
         switch (c) {
@@ -472,8 +472,8 @@ int main() {
             case 7: menuSearch();     break;
             case 8: menuSwap();       break;
             case 9: menuIndividual(); break;
-            case 0: cout << "Выход.\n"; return 0;
-            default: cout << "Нет такого пункта.\n";
+            case 0: cout << "Р’С‹С…РѕРґ.\n"; return 0;
+            default: cout << "РќРµС‚ С‚Р°РєРѕРіРѕ РїСѓРЅРєС‚Р°.\n";
         }
     }
 }
