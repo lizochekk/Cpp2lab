@@ -311,6 +311,30 @@ void menuCountMore() {
          << "  (время " << us << " us)\n";
 }
 
+// Бинарный поиск со счётчиком сравнений
+int binarySearchCount(const vector<int>& a, int x, long long& steps) {
+    steps = 0;
+    int lo = 0, hi = (int)a.size() - 1;
+    while (lo <= hi) {
+        ++steps;
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] == x) return mid;
+        else if (a[mid] < x) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    return -1;
+}
+
+// Линейный поиск со счётчиком сравнений
+int linearSearchCount(const vector<int>& a, int x, long long& steps) {
+    steps = 0;
+    for (int i = 0; i < (int)a.size(); ++i) {
+        ++steps;
+        if (a[i] == x) return i;
+    }
+    return -1;
+}
+
 void menuSearch() {
     if (sortedArr.empty()) { cout << "Сначала создайте массив \n"; return; }
     cout << "\n7 Бинарный поиск vs линейный \n";
@@ -319,27 +343,36 @@ void menuSearch() {
 
     int reps;
     cout << "Сколько раз повторить поиск: "; cin >> reps;
+    if (reps <= 0) { cout << "Число повторов должно быть больше нуля.\n"; return; }
 
-    long long totalBin = 0;
+    long long totalBinNs = 0, binSteps = 0;
+    int binIdx = -1;
     for (int r = 0; r < reps; ++r) {
+        long long steps = 0;
         auto t1 = chrono::steady_clock::now();
-        int res = binarySearch(sortedArr, x);
+        binIdx = binarySearchCount(sortedArr, x, steps);
         auto t2 = chrono::steady_clock::now();
-        totalBin += chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+        totalBinNs += chrono::duration_cast<chrono::nanoseconds>(t2 - t1).count();
+        binSteps += steps;
     }
 
-    long long totalLin = 0;
+    long long totalLinNs = 0, linSteps = 0;
+    int linIdx = -1;
     for (int r = 0; r < reps; ++r) {
+        long long steps = 0;
         auto t1 = chrono::steady_clock::now();
-        int res = linearSearch(originalArr, x);
+        linIdx = linearSearchCount(originalArr, x, steps);
         auto t2 = chrono::steady_clock::now();
-        totalLin += chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+        totalLinNs += chrono::duration_cast<chrono::nanoseconds>(t2 - t1).count();
+        linSteps += steps;
     }
 
-    cout << "Бинарный поиск: индекс = " << binarySearch(sortedArr, x)
-         << ", среднее время " << totalBin / reps << " us\n";
-    cout << "Линейный поиск: индекс (в исходном) = " << linearSearch(originalArr, x)
-         << ", среднее время " << totalLin / reps << " us\n";
+    cout << "Бинарный поиск: индекс = " << binIdx
+         << ", сравнений = " << binSteps / reps
+         << ", среднее время = " << totalBinNs / reps << " ns\n";
+    cout << "Линейный поиск: индекс (в исходном) = " << linIdx
+         << ", сравнений = " << linSteps / reps
+         << ", среднее время = " << totalLinNs / reps << " ns\n";
 }
 
 void menuSwap() {
